@@ -61,7 +61,7 @@ cd RepAdapt
 The repository is organized as follows:
 
 | Folder/File | Contents |
-|------------------------------------|------------------------------------|
+|----|----|
 | `R/` | All R scripts, organized into numbered subfolders by pipeline stage |
 | `bin/` | Helper binaries/scripts |
 | `climate_viewer/` | Tools for viewing climate data |
@@ -114,7 +114,7 @@ Links to the reference genomes used are listed in `metadata/fastq_accessions_and
 Every dataset also requires a `sampling_data.csv` file, placed in the same directory as its VCF/SNPTable, which assigns individuals to populations and provides geospatial information:
 
 | Taxon_name | Pop_ID | Sample_name | Country | Pool_Size | Lat | Long | Alt | Author | Data_type |
-|--------|--------|--------|--------|--------|--------|--------|--------|--------|--------|
+|----|----|----|----|----|----|----|----|----|----|
 | Arabidopsis lyrata | Grovudalen | Alyr_Norway_Grovudalen_T3-6 | Norway |  | 62.44 | 8.9 | 900 | Savolainen | WGS |
 
 This file is used to build dataset names as `Taxon_name_Author_Data_type`, and the `Lat`/`Long` columns group individuals into populations for site-level allele frequency calculations.
@@ -125,7 +125,7 @@ Two further metadata files coordinate everything downstream, and are worth getti
 -   `vcf_genome_gff_map.txt` — a table matching each VCF to its genome and annotation, plus flags for whether it's Pool-seq data and whether it's ready to run:
 
 | #VCF | GENOME | GFF | IS_POOL | GENOME_SPECIES | READY | RUN_OUTPUT | OUTPUT_DIR |
-|---------|---------|---------|---------|---------|---------|---------|---------|
+|----|----|----|----|----|----|----|----|
 | data/VCFs/.../Alyr_full_concatened...SNPTable.txt | data/reference_genomes/A.lyrata_reference/Alyr_v.1.0_genomic.fasta | data/reference_genomes/A.lyrata_reference/Alyr_v.1.0_genomic.gff | TRUE | Alyrata | YES | YES | Arabidopsis_lyrata_Willi_PoolSeq |
 
 ## Step 2: SNP calling
@@ -171,7 +171,7 @@ Rscript filter_snptable_add_maf.R   # only needed if your SNP table still needs 
 ```
 
 | Script | Purpose |
-|------------------------------------|------------------------------------|
+|----|----|
 | `create_liftover_mapping_files_for_OF2_ids_and_gffs.R` | Builds liftover maps between genome coordinates and OrthoFinder2 gene IDs |
 | `calculating_climatechange_clines.R` | Calculates climate-change variables per site |
 | `process_recombination_maps.R` | General processing/smoothing of recombination maps, where available |
