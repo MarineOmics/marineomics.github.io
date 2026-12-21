@@ -30,6 +30,16 @@ website:
       - section: "Best Principles"
         contents:
           - ADMIN_04_best_principles.qmd
+      - section: "MacroMar"
+          - MacroMar_01_Overview.qmd
+          - MacroMar_02_Metadata.qmd
+          - MacroMar_03_EnvironmentalData.qmd
+          - MacroMar_04_Phenotype.qmd
+          - MacroMar_05_Sequencing.qmd
+          - MacroMar_06_MetadataToGEOME.qmd
+          - MacroMar_07_SRA.qmd
+          - MacroMar_08_MacroMarInSNPArcher.qmd
+          - MacroMar_09_Pipeline.qmd
       - section: "Population Genomics"
         contents:
           - POP_01_choosing_population_genetics.qmd

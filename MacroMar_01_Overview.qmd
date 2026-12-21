@@ -31,11 +31,15 @@ Our FAIR-first workflow is designed such that the metadata and fastq files are u
 
 ![](MacroMar/MacroMarWorkflow.png)
 
-In a nutshell, the workflow involves uploading metadata to [GEOME](https://geome-db.org/) (private or public as desired) and linking the metadata to sequencing reads that are uploaded the [Short Read Archive on NCBI](Sequence%20Read%20Archive%20(SRA)) (with embargo as desired). Then, [SNPArcher](https://snparcher.github.io/) is used to run the bioinformatics workflow with one line of code on a high performance computing cluster.
+In a nutshell, the workflow involves uploading metadata to [GEOME](https://geome-db.org/) (private or public as desired) first, which will simplify downstream bioinformatics. The user has the option to link the metadata to sequencing reads that are uploaded the [Short Read Archive on NCBI](Sequence%20Read%20Archive%20(SRA)) (and run [SNPArcher](https://snparcher.github.io/) on the GEOME project ID) or to download the reads and run SNPArcher locally.
 
--   [ ] **Have a reference genome**
-    -   [ ] The scope of MacroMar is on eukaryotic genomes from marine species.
-    -   [ ] A species is considered marine if it spends at least part of its life-cycle in a marine environment.
+## Step 0: Scope of MacroMar 
+
+-   [ ] The scope of MacroMar is on eukaryotic genomes from marine species.
+-   [ ] A species is considered marine if it spends at least part of its life-cycle in a marine environment.
+-   [ ] The species should have a decent reference genome
+    -   [ ] Ideally we would like to have the reference for the species publicly available. If the reference is not publicly available, please be ready to share it with MacroMar.
+    -   [ ] The reference may be fragmented, but it should be well annotated
 
 ## Step 1: Collect samples and metadata
 
@@ -45,7 +49,7 @@ In a nutshell, the workflow involves uploading metadata to [GEOME](https://geome
 
     -   [ ] Collect at least individual 60 samples (ideally, 100 is recommended) spanning an environmental or phenotype gradient and representative of the species geographic range. Datasets from species *without* strong population structure, as well as *with* complex population structure (e.g. hybrid zones) are welcome. If there is population structure in the species, it would be ideal to have some representation of it in the samples. Lower sample sizes accepted for rare or hard-to-sample species.
         -   [ ] Poolseq is accepted. We recommend 40 individuals and 100x coverage per pool, and at least 20 pools spanning the species range or an environmental gradient.
-    -   [ ] Collect information about each sample that is required in our **metadata template (TO DO ADD LINK).**
+    -   [ ] Collect information about each sample that is required in the [RepAdapt / MacroMar 2.0 Metadata template](https://docs.google.com/spreadsheets/d/1ZilfO0LuQOmzndUVe7Xc9Xc1usGzNjUK_cD5WqWI69g/edit?gid=1353133792#gid=1353133792). Use this as a guide for collecting and organizing your metadata**.**
         -   [ ] Briefly, this includes the lat/long and time of collection, permit information, co-owners of the data, links to evironmental data, and more. See the [Sampling and Metadata](MacroMar-02_Metadata.qmd) page for more information.
         -   [ ] If you are sampling internationally, see our [Sampling and Metadata](MacroMar-02_Metadata.qmd) page for information on how to maintain compliance with international treaties and protocols.
     -   [ ] We are currently working on:
@@ -56,7 +60,7 @@ In a nutshell, the workflow involves uploading metadata to [GEOME](https://geome
 
     See the [Environmental Data](MacroMar_03_EnvironmentalData.qmd) page for more information. In a nutshell:
 
-    -   [ ] If there are public sources of environmental data for your sample, put the links to those data sources in the **metadata template (TO DO ADD LINK).**
+    -   [ ] If there are public sources of environmental data for your sample, put the links to those data sources in the [RepAdapt / MacroMar 2.0 Metadata template](https://docs.google.com/spreadsheets/d/1ZilfO0LuQOmzndUVe7Xc9Xc1usGzNjUK_cD5WqWI69g/edit?gid=1353133792#gid=1353133792)
     -   [ ] Save the timeseries data associated with each sample, ideally with hourly or daily sampling for multiple decades, for each site. Keep information about the instruments used in sampling, as well as how to identify errors in the data (e.g. outrageous or missing values). We recognize that some seasons are hard to sample and data may have gaps. Recently some long-term monitoring bouys have been disbanded, so we recommend saving the entire time series on a local hard drive and not relying on a web link.
     -   [ ] We are working on:
         -   [ ] A standard place to store this data associated with sample-level metadata
@@ -67,15 +71,19 @@ In a nutshell, the workflow involves uploading metadata to [GEOME](https://geome
     See the page [Phenotype and Trait Data](MacroMar_04_Phenotype.qmd) page for more information. In a nutshell:
 
     -   [ ] Trait data is hard to standardize, so document the trait with a technical description, example photos of the measurement or a link to a citation figure, the measurement tools or method, and the measurement unit.
+    -   [ ] You can add these as additional columns in the [RepAdapt / MacroMar 2.0 Metadata template](https://docs.google.com/spreadsheets/d/1ZilfO0LuQOmzndUVe7Xc9Xc1usGzNjUK_cD5WqWI69g/edit?gid=1353133792#gid=1353133792)
 
 ## Step 2: Obtain a MacroMarID
 
 -   [ ] Obtain a MacroMar ID for your dataset by filling out the [Intent to Contribute a Dataset Form](https://forms.gle/9xaCrmggy3tjBtDE9) for each species.
+-   [ ] Add your MacroMar ID to your [RepAdapt / MacroMar 2.0 Metadata template](https://docs.google.com/spreadsheets/d/1ZilfO0LuQOmzndUVe7Xc9Xc1usGzNjUK_cD5WqWI69g/edit?gid=1353133792#gid=1353133792)
 
 ## Step 3: FAIR-first: Upload Metadata to GEOME
 
--   See the [Upload Metadata to GEOME](MacroMar_06_MetadataToGEOME.qmd) page for more information.
--   
+-   [ ] Create an account and sign-in to GEOME <https://geome-db.org/>
+-   [ ] We are currently working on an automatic upload of the the [RepAdapt / MacroMar 2.0 Metadata template](https://docs.google.com/spreadsheets/d/1ZilfO0LuQOmzndUVe7Xc9Xc1usGzNjUK_cD5WqWI69g/edit?gid=1353133792#gid=1353133792) to GEOME
+-   [ ] Share your metadata in GEOME with the user "macromar"
+    -   See the [Upload Metadata to GEOME](MacroMar_06_MetadataToGEOME.qmd) page for more information.
 
 ## Step 4: Organize samples for sequencing
 
@@ -112,6 +120,8 @@ In a nutshell, the workflow involves uploading metadata to [GEOME](https://geome
         -   [ ] When you are ready to publish and have to make the data public, GEOME is configured to pull metadata into the SRA.
 
         -   [ ] If you pick this option, MacroMar personnel can create the VCF file for you.
+
+        -   [ ] If there is parasite or symbiont reads in your sample, having the reads on the SRA would allow us in the future to map the reads to parasite/symbiont genomes and study their population structure too.
 
     -   [ ] **Downsides:**
 

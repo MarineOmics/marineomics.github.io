@@ -7,7 +7,11 @@ format: html
 
 A comprehensive seascape genomics dataset would have samples that are representative of the entire species range, although it is more common for a subset of the range to be sampled.
 
-**Range-wide sampling:**
+**Metadata template:**
+
+-   [ ] Please use the [RepAdapt / MacroMar 2.0 Metadata template](https://docs.google.com/spreadsheets/d/1ZilfO0LuQOmzndUVe7Xc9Xc1usGzNjUK_cD5WqWI69g/edit?gid=1353133792#gid=1353133792) as a guide for collecting and organizing your metadata
+
+**Aim for range-wide sampling:**
 
 -   [ ] include the leading edge and trailing edge of the species range
 
@@ -17,7 +21,7 @@ A comprehensive seascape genomics dataset would have samples that are representa
 
 -   [ ] if this is an immobile species, try to collect from locations from which representative environmental data (at a minimum temperature data) will be available
 
-**Sampling a subset of the species range:**
+**If you are sampling a subset of the species range:**
 
 -   [ ] If sampling a subset of the species range, try to sample from locations that will capture major population-genetic clusters and different ecological niches. if there is potential for local adaptation to different ecological niches, sample pairs of population from each environment that are close enough to experience gene flow. For example, high and low salinity sites from within the same estuary.
 
@@ -31,9 +35,9 @@ A comprehensive seascape genomics dataset would have samples that are representa
 
     -   [ ] Poolseq is accepted. We recommend 40 individuals and 100x coverage per pool, and at least 20 pools spanning the species range or an environmental gradient.
 
-# Minimum Metadata Guidelines (Draft)
+# Minimum Metadata Guidelines
 
-Nov 19, 2026 · @Katie Lotterhos
+Here are guidelines for filling out the [RepAdapt / MacroMar 2.0 Metadata template](https://docs.google.com/spreadsheets/d/1ZilfO0LuQOmzndUVe7Xc9Xc1usGzNjUK_cD5WqWI69g/edit?gid=1353133792#gid=1353133792).
 
 ## Acronyms
 
