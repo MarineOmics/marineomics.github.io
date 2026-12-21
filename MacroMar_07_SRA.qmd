@@ -1,5 +1,6 @@
 ---
-title: "MacroMar_07_SRA"
+title: "MacroMar: From sequences to bioinformatics"
 format: html
 ---
 
+This page is under construction.

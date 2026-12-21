@@ -38,8 +38,7 @@ website:
           - MacroMar_05_Sequencing.qmd
           - MacroMar_06_MetadataToGEOME.qmd
           - MacroMar_07_SRA.qmd
-          - MacroMar_08_MacroMarInSNPArcher.qmd
-          - MacroMar_09_Pipeline.qmd
+          - pop_12_repadapt_singularity_tutorial.qmd
       - section: "Population Genomics"
         contents:
           - POP_01_choosing_population_genetics.qmd

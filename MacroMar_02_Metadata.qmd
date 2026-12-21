@@ -39,6 +39,8 @@ A comprehensive seascape genomics dataset would have samples that are representa
 
 Here are guidelines for filling out the [RepAdapt / MacroMar 2.0 Metadata template](https://docs.google.com/spreadsheets/d/1ZilfO0LuQOmzndUVe7Xc9Xc1usGzNjUK_cD5WqWI69g/edit?gid=1353133792#gid=1353133792).
 
+Nov 19, 2026 · @Katie Lotterhos
+
 ## Acronyms
 
 | Acronym | Meaning |
@@ -46,21 +48,23 @@ Here are guidelines for filling out the [RepAdapt / MacroMar 2.0 Metadata templa
 | ABNJ | Areas beyond national jurisdiction |
 | ABS | Access and benefit-sharing |
 | APHIS | Animal and Plant Health Inspection Service (USDA) |
+| BAM | Binary Alignment Map (sequence alignment file format) |
 | BBNJ | Biodiversity beyond national jurisdiction (the BBNJ Agreement, or "High Seas Treaty") |
 | CITES | Convention on International Trade in Endangered Species of Wild Fauna and Flora |
 | CO1 | Cytochrome c oxidase subunit 1 (a DNA barcode gene) |
 | CTD | Conductivity, temperature and depth (oceanographic instrument) |
 | DNA | Deoxyribonucleic acid |
+| DOI | Digital Object Identifier |
 | EEZ | Exclusive economic zone |
 | ENVO | Environment Ontology |
 | EU | European Union |
 | EX, EW, CR, EN, VU, NT, LC, DD, NE | IUCN Red List categories: Extinct, Extinct in the Wild, Critically Endangered, Endangered, Vulnerable, Near Threatened, Least Concern, Data Deficient, Not Evaluated |
 | GBIF | Global Biodiversity Information Facility |
+| GEOME | Genomic Observatories Metadatabase |
 | GPS | Global Positioning System |
 | ID | Identifier |
 | INSDC | International Nucleotide Sequence Database Collaboration |
 | IRCC | Internationally recognized certificate of compliance |
-| ISO | International Organization for Standardization |
 | IUCN | International Union for Conservation of Nature |
 | MAT | Mutually agreed terms |
 | MIxS | Minimum Information about any (x) Sequence |
@@ -69,141 +73,186 @@ Here are guidelines for filling out the [RepAdapt / MacroMar 2.0 Metadata templa
 | NA | Not available or not applicable (the project's missing-value code) |
 | NAD83 | North American Datum of 1983 |
 | NAVD88 | North American Vertical Datum of 1988 |
+| NOAA | National Oceanic and Atmospheric Administration |
+| ORCID | Open Researcher and Contributor ID |
 | PIC | Prior informed consent |
+| SRA | Sequence Read Archive |
 | UNCLOS | United Nations Convention on the Law of the Sea |
+| URI | Uniform Resource Identifier |
 | URL | Uniform Resource Locator (web address) |
 | US | United States |
 | USDA | United States Department of Agriculture |
 | USFWS | United States Fish and Wildlife Service |
 | UTF-8 | Unicode Transformation Format, 8-bit (text encoding) |
+| VCF | Variant Call Format (genotype file format) |
 | WGS84 | World Geodetic System 1984 |
 | WoRMS | World Register of Marine Species |
 
 ## Purpose and scope
 
-Every sample contributed to RepAdapt or MacroMar must come with one row of metadata in the project template, with all REQUIRED fields filled. These fields are the minimum we need to place each sample in space, time, taxonomy and sequencing batch, so that data from many groups can be combined in a single meta-analysis.
+Every dataset contributed to RepAdapt or MacroMar is described in the project metadata template (version 2.0), which has two parts: **dataset metadata**, filled in once per dataset, and **sample metadata**, one row per sequenced sample. All REQUIRED fields must be filled. Together they are the minimum we need to place each sample in space, time, taxonomy and sequencing batch, so that data from many groups can be combined in a single meta-analysis.
 
-The template follows community standards wherever possible: most fields are [Darwin Core](https://dwc.tdwg.org/terms/) terms, environmental medium follows [MIxS](https://genomicsstandardsconsortium.github.io/mixs/), and habitat and medium terms should draw on [ENVO](https://github.com/EnvironmentOntology/envo/wiki/Using-ENVO-with-MIxS). Using these standards means your metadata can be reused and deposited (e.g., in GBIF or INSDC) without reformatting.
+The template follows community standards wherever possible: most fields are [Darwin Core](https://dwc.tdwg.org/terms/) terms, environmental medium and geographic location name follow [MIxS](https://genomicsstandardsconsortium.github.io/mixs/), and habitat and medium terms should draw on [ENVO](https://github.com/EnvironmentOntology/envo/wiki/Using-ENVO-with-MIxS). Using these standards means your metadata can be reused and deposited (e.g., in GBIF or INSDC) without reformatting.
 
 These guidelines apply to all samples, including museum specimens, lab cultures and samples collected years ago. Where a field cannot be filled for a historical sample, use the missing-value rules below rather than leaving the cell blank.
 
 ## General formatting rules
 
-One row = one sequenced sample. Keep the column names and column order exactly as in the template, and do not add, merge or rename columns.
+One row = one sequenced sample. Keep the template’s standard column names and order, and do not merge or rename them. You may add investigator-specific columns after the standard ones (see Investigator-specific columns), and should delete any placeholder columns you do not use.
 
 -   **Required fields are never blank.** If a value is unknown or does not apply (e.g., depth for a terrestrial sample), enter `NA`. Recommended fields may be left empty.
 -   **Controlled vocabularies are case- and spelling-sensitive.** Copy values exactly from the template (e.g., `coordinates provided by collector`, `native`, `EN`).
--   **Multiple values in one cell:** separate with a semicolon and a space (`;`), except where a field specifies otherwise. `locality` uses space–vertical bar–space (`|`), ordered from least to most specific; `localcontextsProjectID` uses `|`.
+-   **Multiple values in one cell:** use the separator the field specifies. Most list fields use a pipe (`|`): otherCatalogNumbers, institutionCode, environmentalMedium, samplePhotoURI, and between separate permits in permitInformation. keywords and CoAuthorsForPublication use space–pipe–space (`|`), habitat and batch_ids use semicolons, and geo_loc_name uses colons.
 -   **Numbers:** use a period as the decimal separator, no thousands separators, and no units in the cell (units are fixed by the field: decimal degrees, meters).
 -   **Dates:** year, month and day go in separate columns as numbers (`2024`, `07`, `15`). For a range, use a hyphen (`2023-2024`, `06-08`).
 -   **Text encoding:** save as UTF-8 so that characters such as the hybrid sign × and accented place names are preserved.
 -   **Consistency:** the same population, location or batch should be spelled identically in every row, since these values are used to group samples.
 
-## Quick reference
+## Dataset metadata
 
-21 of the 29 fields are REQUIRED (status as listed in the current template; see Open questions for a few that may need correcting).
+Fill in these fields once per dataset, in the Dataset metadata block at the top of the template.
+
+| Field | Status | What to enter | Example |
+|------------------|------------------|------------------|------------------|
+| RepAdaptID or MacroMarID | Required | Dataset ID from the project lookup sheet; the same value goes in every sample row | RepAdapt001_MacroMar-1009 |
+| keywords | Recommended | Keywords, separated by space–pipe–space | population genomics \| oyster \| local adaptation |
+| bibliographicCitation | Not yet specified | DOI(s) of papers or data publications that describe the dataset | https://doi.org/10.xxxx/xxxxx |
+| analysisRemarks | Recommended | Notes from earlier analyses of these samples, especially known batch effects | Batch effect between 2019 and 2021 extractions |
+| collectionRemarks | Recommended | Whether samples are stored in, or loaned from, a collection | Tissues on loan from a museum collection |
+| CoAuthorsForPublication | Required | First name, last name, email and ORCID for each co-author, separated by space–pipe–space | Jane Doe, jane\@email.com, ORCID 0000-0000-0000-0000 |
+| DatasetContact | Required | First name, last name and email of the contact person | John Doe, jdoe\@email.com |
+| Ploidy | Required | Ploidy of the samples | Diploid |
+
+**CoAuthorsForPublication** lists everyone who should be offered co-authorship when the combined dataset is published. Give full 16-digit ORCID iDs so credit can be assigned reliably.
+
+**analysisRemarks** is the place to warn future users about known problems: batch effects, failed lanes, contamination or samples excluded from earlier analyses.
+
+**Ploidy** applies to the whole dataset (e.g., Haploid, Diploid, Tetraploid). If ploidy differs among samples in a known way, also add a per-sample column named `ploidy` in the investigator-specific columns.
+
+## Sample metadata: quick reference
+
+Sample metadata has 33 standard fields plus any investigator-specific columns. 17 fields are always required, and 4 more are required for aquatic samples or once sequencing is done.
 
 | \# | Field | Status | Format / allowed values | Example |
 |---------------|---------------|---------------|---------------|---------------|
-| 1 | RepAdaptID_or_MacroMarID | Required | Project ID from the lookup sheet; combine both if you have both | RepAdapt001_MacroMar-1009 |
-| 2 | materialSampleID | Required | Unique, persistent text ID | MAB-2024-0137 |
-| 3 | populationID | Required | Integer | 4 |
-| 4 | scientificName | Required | Lowest determinable rank; × for hybrids | Mytilus edulis |
-| 5 | scientificNameID | Required | GBIF or WoRMS link | WoRMS AphiaID URL |
-| 6 | identificationRemarks | Recommended | Free text | Morphological identification |
-| 7 | iucnRedListCategory | Required | EX, EW, CR, EN, VU, NT, LC, DD, NE | LC |
-| 8 | Location | Required | Specific named place | Canoe Beach, Nahant MA |
-| 9 | locality | Required | Broader names, least → most specific, `\|` separated | Atlantic Ocean \| Gulf of Maine \| Massachusetts Bay |
-| 10 | country | Required | ISO 3166-1 alpha-2; ZZ unknown; XY high seas | US |
-| 11 | georeferenceProtocol | Required | Controlled vocabulary (5 options) | coordinates provided by collector |
-| 12 | decimalLatitude | Required | Decimal degrees, −90 to 90 | 42.4185 |
-| 13 | decimalLongitude | Required | Decimal degrees, −180 to 180 | -70.9330 |
-| 14 | geodeticDatum | Required | WGS84, NAD83, or unknown | WGS84 |
-| 15 | coordinateUncertaintyInMeters | Required | Positive number, meters; never 0 | 30 |
-| 16 | habitat | Required | Descriptors separated by `;` | marine; benthic; intertidal; rocky shore |
-| 17 | yearCollected | Required | YYYY or YYYY-YYYY | 2024 |
-| 18 | monthCollected | Recommended | MM or MM-MM | 07 |
-| 19 | dayCollected | Recommended | DD or DD-DD | 15 |
-| 20 | minimumDepthInMeters | Recommended | Meters; 0 for intertidal | 0 |
-| 21 | maximumDepthInMeters | Required | Meters; 0 for intertidal | 0 |
-| 22 | locationRemarks | Optional | Free text | Sampled at low tide |
-| 23 | permitInformation | Required\* | Agency, permit ID or holder, date (MM-DD-YY); `;` separated | Department of Parks, 47976-LAND |
-| 24 | localcontextsProjectID | Recommended | Local Contexts project ID(s), `\|` separated |  |
-| 25 | batch_ids | Required | ExtractionPlateN_SequencingLaneN; NA until known; may be updated after submission | ExtractionPlate2_SequencingLane3 |
-| 26 | institutionCode | Required | Institution acronym(s), `;` separated | MCZ; NU |
-| 27 | establishmentMeans | Recommended | Controlled vocabulary (10 options) | native |
-| 28 | environmentalMedium | Required | ENVO environmental material term | sea water \[ENVO:00002149\] |
-| 29 | occurrenceRemarks | Optional | Free text |  |
+| 1 | RepAdaptID_or_MacroMarID | Required | Dataset ID; RepAdapt and MacroMar IDs joined by an underscore | RepAdapt001_MacroMar-1009 |
+| 2 | sampleID | Required | Unique; matches sequence file names; letters, digits and underscores only; ideally under 20 characters | Cvi_27001 |
+| 3 | populationID | Required | Letters, digits and underscores; no spaces | SL_LA |
+| 4 | otherCatalogNumbers | Optional | Other IDs, pipe-separated | Cvi_MVP_27001 \| asfd34g |
+| 5 | scientificName | Required | Lowest determinable rank; × for hybrids | Crassostrea virginica |
+| 6 | scientificNameID | Required | GBIF or WoRMS taxon URL | WoRMS AphiaID URL |
+| 7 | identificationRemarks | Recommended | Free text: method and confidence | morphological identification |
+| 8 | iucnRedListCategory | Required | EX, EW, CR, EN, VU, NT, LC, DD, NE | LC |
+| 9 | locality | Required | Specific named place; no commas or special characters | Canoe Beach |
+| 10 | geo_loc_name | Required | INSDC location name first, then narrower regions, colon-separated | Atlantic Ocean:Gulf of Maine:Massachusetts Bay |
+| 11 | country | Required | Name from the INSDC list; high seas outside any EEZ | USA |
+| 12 | georeferenceProtocol | Required | Controlled vocabulary (6 options) | coordinates provided by collector |
+| 13 | decimalLatitude | Required | Decimal degrees, −90 to 90 | 42.4338 |
+| 14 | decimalLongitude | Required | Decimal degrees, −180 to 180 | -70.8982 |
+| 15 | geodeticDatum | Required | WGS84, NAD83 or unknown | WGS84 |
+| 16 | coordinateUncertaintyInMeters | Required | Positive number, meters | 100 |
+| 17 | habitat | Recommended | ENVO-based descriptors, semicolon-separated | marine; benthic; intertidal; mudflat; sandy substrate |
+| 18 | yearCollected | Required | YYYY or YYYY-YYYY | 2026 |
+| 19 | monthCollected | Recommended | MM or MM-MM | 05-07 |
+| 20 | dayCollected | Recommended | DD or DD-DD | 01 |
+| 21 | minimumDepthInMeters | Required for aquatic | Meters; 0 for intertidal | 100 |
+| 22 | maximumDepthInMeters | Required for aquatic | Meters; 0 for intertidal | 240 |
+| 23 | locationRemarks | Optional | Free text | collected on NOAA cruise NF-22-06 |
+| 24 | permitInformation | Required\* | Permits pipe-separated; each as type; agency; permit ID or holder; date (YYYY-MM-DD) | Collecting permit; Department of Parks; 47976-LAND; 2001-11-29 |
+| 25 | rights | Recommended | Rights statement or Local Contexts project URL | Public domain |
+| 26 | batch_ids | Required after sequencing | Extraction plate and lane(s); NA until known; may be updated later | ExtractionPlate2;SequencingLane3 |
+| 27 | institutionCode | Recommended | Institution name(s), pipe-separated | Northeastern University \| University of Rhode Island |
+| 28 | establishmentMeans | Recommended | Controlled vocabulary (9 options) | native |
+| 29 | environmentalMedium | Required | ENVO environmental material term(s), pipe-separated | sea water |
+| 30 | occurrenceRemarks | Optional | Free text | Found dead on beach |
+| 31 | environmentalDataSourceLink | Required for aquatic species | URL of a public environmental data source | NOAA buoy station page |
+| 32 | samplePhotoURI | Optional | Photo URL(s), pipe-separated |  |
+| 33 | measurementRemarks | Optional | Notes on investigator-specific columns |  |
+| — | Investigator-specific columns | Optional | Name ending in \_units; definition in the template | shellLengthHingeToApex_mm |
 
-\*Permit information may be omitted only for historical samples where the permit record no longer exists; say so in `occurrenceRemarks`.
+\*If the original permits for historical samples can no longer be found, describe what is known instead, e.g., `Collected by Henry James on a permit from LA Dept of Fish and Game, USA`.
 
 ## Field-by-field guidance
 
 ### Identifiers
 
-**RepAdaptID_or_MacroMarID** identifies your dataset within the project. Look it up in the linked project spreadsheet; if your project has both IDs, join them with an underscore (`RepAdapt001_MacroMar-1009`). Use the same value in every row of your submission.
+**RepAdaptID_or_MacroMarID** identifies your dataset within the project. Look it up in the linked project spreadsheet; if you have both IDs, join them with an underscore (`RepAdapt001_MacroMar-1009`). Use the same value in every row and in the dataset metadata.
 
-**materialSampleID** must be unique across your whole submission and should match the sample name used in your sequence files, so metadata and reads can be joined without a lookup table. Prefer an ID that already exists elsewhere (museum catalog number, biobank ID) over a new one.
+**sampleID** (the Darwin Core equivalent is materialSampleID) must be unique within the project and match the sample names in your FASTQ, BAM and VCF files exactly, so metadata and sequence data can be joined without a lookup table. Use only letters, digits and underscores: no spaces, dashes or special characters such as `*:/?^%`, because dashes are rejected by GEOME and some public repositories. Keep names under 20 characters where possible, as some sequencing facilities limit name length. A useful pattern is the first letter of the genus and the first two letters of the species, then a number: `Cvi_27001`.
 
-**populationID** is an integer grouping samples collected from the same place and time. It is used to correct for population structure, so assign it by sampling site rather than by sampling trip or field team.
+**populationID** groups samples collected from the same place and is used to correct for population structure, so assign it by sampling site rather than by trip or field team. Use letters, digits and underscores only, e.g., the first three letters of the locality name or an acronym for it (`GOT`, `SL_LA`).
+
+**otherCatalogNumbers** (optional) lists any other IDs for the sample, such as museum catalog numbers, field numbers or lab IDs, separated by `|`. They do not need to be formal catalog numbers.
 
 ### Taxonomy
 
-**scientificName** is the name at the lowest rank you can confidently assign, without author or qualifiers such as "cf." or "aff." Put any uncertainty in `identificationRemarks` instead. Use the multiplication sign × for hybrids, not the letter x.
+**scientificName** is the name at the lowest rank you can confidently assign, without author or qualifiers such as “cf.” or “aff.”, e.g., `Crassostrea virginica`. Put any uncertainty in `identificationRemarks` instead. Use the multiplication sign × for hybrids, not the letter x.
 
 **scientificNameID** is the full URL of the name record in [GBIF](https://www.gbif.org/species/search) (terrestrial and freshwater taxa) or [WoRMS](https://www.marinespecies.org/aphia.php?p=search) (marine taxa).
 
-**identificationRemarks** (recommended) describes how the identification was made and how confident it is, e.g., `Morphological identification` or `Barcode (CO1)`.
+**identificationRemarks** (recommended) describes how the identification was made and how confident it is. The method matters most for newly collected material: say whether it is based on morphology or on sequencing, e.g., `morphological identification` or `Barcode (CO1)`.
 
 **iucnRedListCategory** uses the abbreviation from the [IUCN Red List](https://www.iucnredlist.org/). Enter `NE` if the species has not been assessed. This value also determines whether coordinates must be generalized (see Protecting sensitive locations).
 
 ### Location and georeferencing
 
-**Location** is the most specific named place, e.g., `Canoe Beach, Nahant MA`. **locality** lists the broader geographic units containing it, from least to most specific, separated by `|`, e.g., `Atlantic Ocean | Gulf of Maine | Massachusetts Bay`.
+**locality** is the most specific named place where the sample was collected, e.g., `Canoe Beach`. Avoid commas and special characters.
 
-**country** is the two-letter ISO 3166-1 code. Use `ZZ` for an unknown country and `XY` for the high seas.
+**geo_loc_name** follows the [INSDC geographic location format](https://www.ncbi.nlm.nih.gov/genbank/collab/country/) used by sequence archives: an approved country, ocean or sea name first, then narrower regions, separated by colons, e.g., `Atlantic Ocean:Gulf of Maine`.
 
-The full list of valid codes, ready for a dropdown, is in Country codes.
+**country** is the contemporary country name from the INSDC list, e.g., `USA` or `United Kingdom`. For samples from the high seas outside any exclusive economic zone, enter `high seas`. The full list, ready for a dropdown, is in Country names.
 
-**georeferenceProtocol** records where the coordinates came from. Choose one of: `coordinates provided by collector`, `coordinates estimated using Google Maps`, `coordinates estimated using GeoLocate`, `coordinates estimated using MarineRegions.org`, or `not recorded`.
+**georeferenceProtocol** records where the coordinates came from. Choose one of: `coordinates provided by collector`, `coordinates estimated by handheld or vessel GPS`, `coordinates estimated using Google Maps`, `coordinates estimated using GeoLocate`, `coordinates estimated using MarineRegions.org`, or `not recorded`.
 
-**decimalLatitude** and **decimalLongitude** are in decimal degrees (not degrees–minutes–seconds), negative for south and west. Give at least four decimal places when known. Check for swapped latitude/longitude and missing minus signs before submitting.
+**decimalLatitude** and **decimalLongitude** are in decimal degrees (not degrees–minutes–seconds), negative for south and west. Give at least four decimal places when known. Check for swapped latitude/longitude and missing minus signs before submitting. For protected species, see Protecting sensitive locations.
 
 **geodeticDatum** is `WGS84` for GPS devices and Google Maps. Use `NAD83` only if your device or source reports it, and `unknown` if you cannot tell.
 
 **coordinateUncertaintyInMeters** is the radius, in meters, of the smallest circle that contains the true sampling location. Assume a minimum of 20 m for GPS coordinates. For coordinates estimated from a text description, use the size of the place described (e.g., the length of a beach). For generalized coordinates of protected species, use the uncertainty you introduced. Never enter 0.
 
-**habitat** lists descriptors from general to specific, separated by `;`, e.g., `marine; benthic; subtidal; rocky reef; hard substrate`. Prefer ENVO terms where one fits.
+**habitat** (recommended) lists ENVO-based descriptors from general to specific, separated by `;`, e.g., `marine; benthic; subtidal; rocky reef; hard substrate`.
 
 ### Sampling date
 
-**yearCollected** (required), **monthCollected** and **dayCollected** (recommended) give the date the sample was taken in the field. For museum specimens, use the original field collection date, not the date of tissue subsampling or sequencing. Use ranges (`2023-2024`) only when the exact date is not known.
+**yearCollected** (required), **monthCollected** and **dayCollected** (recommended) give the date the sample was taken in the field. For museum specimens, use the original field collection date, not the date of tissue subsampling or sequencing. Use ranges (`2019-2021`, `05-07`) only when the exact date is not known.
 
 ### Depth
 
-**minimumDepthInMeters** and **maximumDepthInMeters** give the depth at which the sample itself was collected, not the depth range of the species. Use `0` for both in the intertidal, and the same value in both for a single depth. For terrestrial and other non-aquatic samples, enter `NA`.
+**minimumDepthInMeters** and **maximumDepthInMeters** are required for aquatic samples. They give the depth at which the sample itself was collected, not the depth range of the species. Use `0` for both in the intertidal, and the same value in both for a single depth (e.g., `100` and `100`). For terrestrial samples, enter `NA`.
 
-### Permits and data sovereignty
+### Permits and rights
 
-**permitInformation** lists each permitting agency, permit ID (or permit holder) and issue date (MM-DD-YY), with multiple permits separated by `;`, e.g., `Department of Parks, 47976-LAND; Ministry of Natural Resources, Jane Doe 11-29-2001`. This is required unless the samples are historical and the permit record no longer exists.
+**permitInformation** lists every permit relevant to the samples: collecting, export and import permits, and any related to BBNJ, the Nagoya Protocol or CITES in the countries where samples were collected. Give each permit as `<permit type>; <permitting agency>; <permit ID, URI or permit holder>; <date issued, YYYY-MM-DD>`, and separate permits with `|`, e.g., `Collecting permit; Department of Parks; 47976-LAND; 2001-11-29 | Import permit; US Fish and Wildlife; John Doe; 2002-12-09`. This is required unless the samples are historical and the permits can no longer be found; in that case, describe what is known.
 
-**localcontextsProjectID** (recommended) is the ID of your [Local Contexts](https://localcontexts.org/) project, if samples were collected on Indigenous lands or waters or carry Traditional Knowledge or Biocultural Labels or Notices. Separate multiple IDs with `|`.
+**rights** (recommended) states the rights held in and over the samples and data, including intellectual property and Indigenous rights. Enter a rights statement (e.g., `Public domain`) or, if samples were collected on Indigenous lands or waters or carry Traditional Knowledge or Biocultural Labels or Notices, the URL of the [Local Contexts](https://localcontexts.org/) project.
 
 ### Sequencing batch
 
-**batch_ids** records the extraction plate and sequencing lane(s) for each sample, e.g., `ExtractionPlate2_SequencingLane3`. Batch effects are common in sequencing data, and this field lets meta-analyses account for them. Batch information often changes after the first submission, for example when samples are re-extracted, re-sequenced or topped up on extra lanes. If extraction or sequencing has not happened yet, enter `NA`. When batch information changes, submit an updated metadata file with the new `batch_ids` values, keeping `materialSampleID` unchanged so rows can be matched, and note what changed in `occurrenceRemarks`. If a sample was sequenced on several lanes, list them, e.g., `ExtractionPlate2_SequencingLane3; ExtractionPlate2_SequencingLane4`.
+**batch_ids** (required once samples are sequenced) records the extraction plate and sequencing lane(s), e.g., `ExtractionPlate2;SequencingLane3`; separate multiple batch identifiers with semicolons. Batch effects are common in sequencing data, and this field lets meta-analyses account for them. Batch information often changes after the first submission, for example when samples are re-extracted, re-sequenced or topped up on extra lanes. If extraction or sequencing has not happened yet, enter `NA`. When batch information changes, submit an updated metadata file with the new `batch_ids` values, keeping `sampleID` unchanged so rows can be matched, and note what changed in `occurrenceRemarks`.
 
 ### Provenance and environment
 
-**institutionCode** is the acronym of the institution(s) or Indigenous group(s) holding custody of the sample or its data, separated by `;`.
+**institutionCode** (recommended) is the name or acronym of the institution(s) or Indigenous group(s) holding custody of the samples or data, separated by `|`. It is most useful when different collaborators hold different samples.
 
-**establishmentMeans** (recommended) states whether the sampled individual reflects human influence. Choose one of: `native`, `nativeReintroduced`, `nativeEndemic`, `introduced`, `introducedAssistedColonisation`, `vagrant`, `captive`, `lab culture`, or `uncertain`.
+**establishmentMeans** (recommended) states whether the sampled individual reflects human influence. Choose one of: `native`, `nativeReintroduced`, `nativeEndemic`, `introduced`, `introducedAssistedColonisation`, `vagrant`, `captive`, `lab culture`, or `uncertain`. Organisms such as plankton are sometimes cultured for a few generations to obtain enough material for sequencing; use `lab culture` and describe the culture in `occurrenceRemarks`.
 
-**environmentalMedium** is the material immediately surrounding the sample when collected (e.g., sea water, sediment, soil), using a subclass of ENVO [environmental material](http://purl.obolibrary.org/obo/ENVO_00010483). Give the term name with its ID, e.g., `sea water [ENVO:00002149]`.
+**environmentalMedium** (required; also required by MIxS and the SRA) is the material immediately surrounding the organism when it was removed from its habitat for sampling, using subclasses of ENVO [environmental material](http://purl.obolibrary.org/obo/ENVO_00010483). Separate several with `|`. For an intertidal oyster: `rock | air | sea water | brackish water`; for a fish caught at sea and sampled on a boat: `sea water`; for a liver fluke from a fish: `liver`.
+
+### Environmental data and photos
+
+**environmentalDataSourceLink** (required for aquatic species) links to a public source with representative environmental data for the sample, such as a NOAA buoy station page. If you have your own logger data, deposit each data series with enough metadata to interpret it in a public repository (e.g., GitHub), and link the folder for each sample.
+
+**samplePhotoURI** (optional) links to photo(s) of the sample, separated by `|`.
+
+### Investigator-specific columns
+
+Add your own columns, such as traits or environmental summaries, after the standard ones, and delete any placeholder columns you do not use. Put units last in the column name, after an underscore: `shellDryMass_mg`, `fishForkLength_cm`, `meanAnnualTemperature_C`.
+
+In the template’s description row, define each column and its units. For traits, cite a peer-reviewed paper or figure that defines the measurement. For summaries of environmental data, describe the time series used: years covered, sampling frequency and cleaning steps. Use **measurementRemarks** for any notes on these data.
 
 ### Remarks
 
-**locationRemarks** and **occurrenceRemarks** are optional free text for anything that does not fit elsewhere: tide state, unusual collection methods, coordinate generalization applied, or why a required field reads `NA`.
+**locationRemarks** and **occurrenceRemarks** are optional free text for anything that does not fit elsewhere, such as `site on the south side of the beach`, `collected on NOAA cruise NF-22-06`, `possible hybrid`, coordinate generalization applied, or why a required field reads `NA`.
 
 ## Protecting sensitive locations
 
@@ -218,7 +267,7 @@ For protected species, submit generalized coordinates, never the true ones, and 
 When generalizing:
 
 -   Apply the same generalization to latitude and longitude, and to every sample from the same site, so sites cannot be triangulated. You may also shift the rounded value by one unit (±0.1 or ±0.01) if needed; check that shifted marine points still fall at sea, and widen `coordinateUncertaintyInMeters` to cover the shift (about 25000 instead of 10000, and 2500 instead of 1000).
--   Do not reveal the true location in `Location`, `locality` or the remarks fields; keep those at a similar spatial scale.
+-   Do not reveal the true location in `locality`, `geo_loc_name` or the remarks fields; keep those at a similar spatial scale.
 -   Note in `locationRemarks` that coordinates were generalized and to what precision, e.g., `coordinates generalized to 0.1 degree for species protection`.
 -   Keep the true coordinates in your own records; the project may request them under a data-sharing agreement.
 
@@ -236,7 +285,7 @@ Samples from outside a country's territorial sea carry extra legal and metadata 
 |------------------------|------------------------|------------------------|
 | Territorial sea or EEZ of your own country | National permits | `country` = that country; permits in `permitInformation` |
 | Territorial sea or EEZ of another country | UNCLOS Part XIII (coastal-state consent for marine scientific research); that country's access and benefit-sharing (Nagoya Protocol) rules where applicable | `country` = the coastal state; research consent, ABS permit and any internationally recognized certificate of compliance (IRCC) in `permitInformation` |
-| High seas or deep seabed beyond national jurisdiction (ABNJ) | BBNJ Agreement, if the collecting institution's or vessel's state is a Party | `country` = `XY`; BBNJ standardized batch identifier (see below) |
+| High seas or deep seabed beyond national jurisdiction (ABNJ) | BBNJ Agreement, if the collecting institution's or vessel's state is a Party | `country` = `name of the ocean`; BBNJ standardized batch identifier (see below) |
 
 ### Before sampling
 
@@ -251,8 +300,8 @@ Samples from outside a country's territorial sea carry extra legal and metadata 
 
 ### Metadata for samples from international waters
 
--   **country:** use the coastal state's code for samples inside an EEZ, and `XY` only for areas beyond national jurisdiction.
--   **Location and locality:** name the ocean region and, where relevant, the EEZ or high-seas area, e.g., `Atlantic Ocean | North Atlantic | Mid-Atlantic Ridge`. A Marine Regions MRGID can be added in `locationRemarks`.
+-   **country:** use the coastal state's name for samples inside an EEZ, and the ocean name only for areas beyond national jurisdiction.
+-   **locality and geo_loc_name:** give the nearest named feature in `locality`, and start `geo_loc_name` with the ocean or sea name from the INSDC list, then the region, e.g., `Atlantic Ocean:Mid-Atlantic Ridge`. A Marine Regions MRGID can be added in `locationRemarks`.
 -   **Coordinates from a vessel:** use the ship's GPS fix at the time of collection. For trawls, dredges or tows, give the midpoint of the track, set `coordinateUncertaintyInMeters` to at least half the track length, and record start and end positions in `locationRemarks`.
 -   **Depth:** record the gear's actual sampling depth (e.g., from a CTD or net sensor), not the bottom depth, unless the sample is benthic.
 -   **permitInformation:** list research consent, ABS permits and IRCCs for EEZ samples; for high-seas samples, list the BBNJ batch identifier, or `NA` if your state is not a Party or the samples predate the Agreement.
@@ -290,23 +339,25 @@ The [Nagoya Protocol](https://www.cbd.int/abs/text/articles/default.shtml?sec=ab
 
 ### Metadata and record keeping
 
--   Record in `permitInformation` the IRCC number(s), or the permit ID and issuing authority when no IRCC exists, plus the MTA reference and any CITES or export permit numbers. Separate them with `;`.
+-   Record each document in `permitInformation` as its own entry (`<permit type>; <agency>; <permit ID or holder>; <date issued>`), with entries separated by `|`: the IRCC number(s), or the permit ID and issuing authority when no IRCC exists, the MTA reference, and any CITES or export permits.
 -   Keep copies of PIC, MAT, MTA and permits with the sample records for at least 20 years after the samples are last used; this matches the retention period in the EU ABS Regulation, which applies to EU partners.
 -   Flag any use restrictions (e.g., no onward transfer, non-commercial only) in `occurrenceRemarks` so they are visible to anyone who later receives the samples.
 
 ## Pre-submission checklist
 
+-   [ ] Dataset metadata is complete, including co-authors with ORCID iDs, a dataset contact and ploidy
 -   [ ] Every required field is filled, with `NA` where a value is unknown or does not apply
--   [ ] Every materialSampleID is unique and matches the sequence file names
+-   [ ] Every sampleID is unique, matches the sequence file names, and uses only letters, digits and underscores
 -   [ ] Controlled-vocabulary values match the template exactly
+-   [ ] country and the first term of geo_loc_name come from the INSDC list
 -   [ ] Coordinates are in decimal degrees, with correct signs and latitude/longitude not swapped
 -   [ ] Plotting the coordinates on a map puts each sample where expected (not on land for marine samples, or vice versa)
 -   [ ] Coordinates for CR, EN and VU species are generalized, and uncertainty and remarks are updated
--   [ ] No coordinateUncertaintyInMeters value is 0
--   [ ] Depths are in meters, with minimum ≤ maximum
--   [ ] Every sample has a batch_ids value, or NA if extraction or sequencing is still pending (to be updated once known)
+-   [ ] Aquatic samples have depths in meters (minimum ≤ maximum) and an environmentalDataSourceLink
+-   [ ] Every sequenced sample has a batch_ids value, or NA if extraction or sequencing is still pending (to be updated once known)
 -   [ ] Permits are listed for all samples, or their absence is explained
--   [ ] The file is saved as UTF-8 with the template's column order unchanged
+-   [ ] Investigator-specific columns have units at the end of their names and definitions in the template
+-   [ ] The file is saved as UTF-8 with the template's standard columns in order, and unused placeholder columns deleted
 
 ## Guidelines and best practices for working with local and Indigenous groups (CARE-first)
 

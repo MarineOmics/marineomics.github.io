@@ -33,7 +33,7 @@ Our FAIR-first workflow is designed such that the metadata and fastq files are u
 
 In a nutshell, the workflow involves uploading metadata to [GEOME](https://geome-db.org/) (private or public as desired) first, which will simplify downstream bioinformatics. The user has the option to link the metadata to sequencing reads that are uploaded the [Short Read Archive on NCBI](Sequence%20Read%20Archive%20(SRA)) (and run [SNPArcher](https://snparcher.github.io/) on the GEOME project ID) or to download the reads and run SNPArcher locally.
 
-## Step 0: Scope of MacroMar 
+## Step 0: Scope of MacroMar
 
 -   [ ] The scope of MacroMar is on eukaryotic genomes from marine species.
 -   [ ] A species is considered marine if it spends at least part of its life-cycle in a marine environment.
@@ -50,8 +50,8 @@ In a nutshell, the workflow involves uploading metadata to [GEOME](https://geome
     -   [ ] Collect at least individual 60 samples (ideally, 100 is recommended) spanning an environmental or phenotype gradient and representative of the species geographic range. Datasets from species *without* strong population structure, as well as *with* complex population structure (e.g. hybrid zones) are welcome. If there is population structure in the species, it would be ideal to have some representation of it in the samples. Lower sample sizes accepted for rare or hard-to-sample species.
         -   [ ] Poolseq is accepted. We recommend 40 individuals and 100x coverage per pool, and at least 20 pools spanning the species range or an environmental gradient.
     -   [ ] Collect information about each sample that is required in the [RepAdapt / MacroMar 2.0 Metadata template](https://docs.google.com/spreadsheets/d/1ZilfO0LuQOmzndUVe7Xc9Xc1usGzNjUK_cD5WqWI69g/edit?gid=1353133792#gid=1353133792). Use this as a guide for collecting and organizing your metadata**.**
-        -   [ ] Briefly, this includes the lat/long and time of collection, permit information, co-owners of the data, links to evironmental data, and more. See the [Sampling and Metadata](MacroMar-02_Metadata.qmd) page for more information.
-        -   [ ] If you are sampling internationally, see our [Sampling and Metadata](MacroMar-02_Metadata.qmd) page for information on how to maintain compliance with international treaties and protocols.
+        -   [ ] Briefly, this includes the lat/long and time of collection, permit information, co-owners of the data, links to evironmental data, and more.
+        -   [ ] If you are sampling internationally, see our Sampling and Metadata page for information on how to maintain compliance with international treaties and protocols.
     -   [ ] We are currently working on:
         -   [ ] Guidelines and best practices for working with local and Indigenous groups (CARE-first)
         -   [ ] an app for seascape genomic data collection and DNA extraction that has all required metadata fields
@@ -66,7 +66,7 @@ In a nutshell, the workflow involves uploading metadata to [GEOME](https://geome
         -   [ ] A standard place to store this data associated with sample-level metadata
         -   [ ] Guidelines and best practices for how to summarize marine environmental data, in a standard way across studies, for macrogenomic studies in the ocean
 
--   [ ] **Collect phenotype data for each individual**
+-   [ ] **Collect phenotype data for each individual (optional)**
 
     See the page [Phenotype and Trait Data](MacroMar_04_Phenotype.qmd) page for more information. In a nutshell:
 
@@ -92,7 +92,7 @@ In a nutshell, the workflow involves uploading metadata to [GEOME](https://geome
     See the [Sequencing](MacroMar_05_SequencingPrep.qmd) for more information. In a nutshell:
 
     -   [ ] Sample prepped following best practices
-        -   [ ] It is important to reduce batch effects by randomizing samples on plates. See the [Sequencing](MacroMar_05_SequencingPrep.qmd) page for tips on how to do this.
+        -   [ ] It is important to reduce batch effects by randomizing samples on plates. See the Sequencing page for tips on how to do this.
         -   [ ] Keep track of the extraction plate ID, the sequencing plate ID (if different from the extraction plate), and if relevant, the sequencing lane ID (e.g. plate-03_lane-1; plate-04_lane-2) so that we may identify potential batch effects.
             -   [ ] We are exploring if there is a way to automatically pull batch information about the sequencer and the lane(s) that each sample was run from from fastq files associated with the metadata in GEOME
     -   Choose a library prep and calculate coverage for sequencing
@@ -100,20 +100,24 @@ In a nutshell, the workflow involves uploading metadata to [GEOME](https://geome
         -   [ ] Sequence each individual to 15x coverage (12x minimum)
             -   [ ] Sequence pools to 100x coverage per pool
         -   [ ] Use our [**sequencing calculator**](https://docs.google.com/spreadsheets/d/1BoiTFLBvfKXDYB4ximpOcYBElr2c3AU3/edit?gid=901578266#gid=901578266) to get an idea of the cost for library prep and sequencing at the Harvard Bauer Core
-        -   [ ] We are exploring if there is a way to download templates for the sequencing facility from GEOME
         -   [ ] This will produce fastq files
 
-## Step 4: Decide where to store fastq files
+## Step 4: Update metadata in GEOME
 
--   [ ] **FAIR first option:** Upload the reads directly to the SRA. See the page [Upload reads to SRA](MacroMar_07_SRA.qmd) for more information.
+-   [ ] See the [From sequences to bioinformatics page](MacroMar_07_SRA.qmd) for more information.
+-   [ ] Add batch effect information on samples to GEOME.
+    -   [ ] Batch effects, such as the extraction plate ID, the sequencing plate ID, and the sequencing lane are important to keep track of because they can look like population structure and impact downstream analyses.
+-   [ ] **If you picked FAIR-first in Step 5:** In GEOME, you can link bioSample IDs of fastq files that were uploaded to the SRA. Using GEOME simplifies submission of samples to the SRA. SNPArcher will detect this information to automatically create input files when it runs.
 
-    -   [ ] We are exploring if this can be done directly from the sequencing facility.
+## Step 5: Decide where to store fastq files
+
+-   [ ] **FAIR first option:** Upload the reads directly to the SRA. See the [From sequences to bioinformatics page](MacroMar_07_SRA.qmd) for more information.
 
     -   [ ] **Benefits:**
 
         -   [ ] This option has the benefit of eliminating the need to store fastq files for long term on a local hard drive.
 
-        -   [ ] When you do the bioinformatics, you will provide SNPArcher with the Bioproject ID and it will automatically download the fastq files and produce the VCF file using the RepAdapt pipeline.
+        -   [ ] When you do the bioinformatics, you will provide SNPArcher with the Bioproject ID from GEOME and it will automatically download the fastq files and produce the VCF file using the RepAdapt pipeline.
 
         -   [ ] You can then delete the fastq files if you wish on your local hard drive.
 
@@ -123,11 +127,17 @@ In a nutshell, the workflow involves uploading metadata to [GEOME](https://geome
 
         -   [ ] If there is parasite or symbiont reads in your sample, having the reads on the SRA would allow us in the future to map the reads to parasite/symbiont genomes and study their population structure too.
 
+        -   [ ] We are exploring if this can be done directly from the sequencing facility.
+
     -   [ ] **Downsides:**
 
         -   [ ] The SRA does not have a good option for embargo - once the reads are embargoed, they are impossible to access.
 
         -   [ ] Thus, this option will only work with the bioinformatics if you make the reads publicly available. Keep in mind that your metadata can be maintained as private in GEOME, which will make the analyses that one could do with the public reads extremely limited.
+
+    -   **What to do:**
+
+        -   [ ] If you choose this option, follow the GEOME instructions for how to link your GEOME records to the reads in the SRA.
 
 -   [ ] **CARE first option**: Download the fastq files to your local hard drive.
 
@@ -135,73 +145,69 @@ In a nutshell, the workflow involves uploading metadata to [GEOME](https://geome
 
         -   [ ] Maintains privacy and control over who has access to the reads
 
-        -   [ ] We are working on configuring SNPArcher and GEOME to "point" to fastq files on a local directory, which will streamline the bioinformatics step
-
     -   [ ] Downsides
 
         -   [ ] Requires long-term storage for fastq files until publication, which usually requires them to be made public.
 
-## Step 5: Update metadata in GEOME
+## Step 6: Run SNPArcher or RepAdapt pipeline to get a VCF File
 
--   [ ] Add batch effect information on samples to GEOME.
+snpArcher is an open-source, Snakemake-based bioinformatics workflow designed for fast, reproducible variant calling and population genomics in non-model organisms. It was developed primarily by researchers at [**Harvard Informatics**](https://github.com/harvardinformatics/snpArcher) and detailed in [**Molecular Biology and Evolution**](https://academic.oup.com/mbe/article/41/1/msad270/7466717)**.** It takes raw short-read whole-genome sequencing data and a reference genome to produce filtered, analysis-ready variant files (VCFs).
 
-    -   [ ] Batch effects, such as the extraction plate ID, the sequencing plate ID, and the sequencing lane are important to keep track of because they can look like population structure and impact downstream analyses.
-
--   [ ] **If you picked FAIR-first in Step 4:** in GEOME, link bioSample IDs of fastq files that were uploaded to the SRA. SNPArcher will detect this information to automatically create input files when it runs.
-
-    -   [ ] See the page [Upload reads to SRA](MacroMar_07_SRA.qmd) for more information.
-
--   [ ] **If you picked CARE-first in Step 4:** in GEOME, add paths to the fastq files on local cluster. SNPArcher will detect this information to automatically create input files when it runs.
-
-## Step 6: Run SNPArcher to get a VCF File
-
-[**SNPArcher**](https://snparcher.github.io/) is \[TO DO\].
-
--   [ ] **If you picked FAIR-first in Step 4:**
+-   [ ] **If you picked FAIR-first:**
 
     -   [ ] Option 1: Run SNPArcher on your high performance computing cluster or cloud.
 
     -   [ ] Option 2: Ask MacroMar to create the VCF file for you.
 
--   [ ] **If you picked CARE-first in Step 4:**
+-   [ ] **If you picked CARE-first:**
 
-    -   [ ] Option 1: run SNPArcher on your high performance computing cluster or cloud.
-
--   [ ] See the [MacroMar/RepAdapt Pipeline in SNPArcher](MacroMar_08_MacroMarInSNPArcher.qmd) page for more information.
-
--   [ ] See the page [RepAdapt and MacroMar Pipeline](MacroMar_09_Pipeline.qmd) for more information on the pipeline. In a nutshell:
-
--   [ ] Regardless of whether you chose Option 1 or Option 2, MacroMar can help! Fill out our **Apply For Bioinformatics Help Form \[TO DO CREATE FORM AND ADD LINK\]** to request help.
-
--   [ ] We are exploring if an additional step needs to be added here, which links the metadata in GEOME to bioinformatics metadata associated with the production of the VCF file.
+    -   [ ] Run SNPArcher on your high performance computing cluster or cloud and share the VCF file.
 
 ## Step 7: Upload the VCF file to the shared server
 
-Currently the field does not have a good plan for storing VCF files. For now, we are uploading VCF files to a shared repository at the University of Calgary, where they will be available to MacroMar
+Currently the field does not have a good plan for storing VCF files. For now, we are uploading VCF files to a shared repository at the University of Calgary, where they will be available to MacroMar and RepAdapt working groups for synthesis.
 
 -   [ ] **Upload the resulting VCF file to the shared repository via Globus**
     -   [ ] See the page \[Provide VCF to Working Groups\]() for more information
 
-## Step 8: Make tissue samples FAIR by submitting them to a biorepositor
+## Step 8: Make tissue samples FAIR by submitting them to a biorepository (optional)
+
+We are working with Ocean Genome Legacy on guidelines for those of you who would like to make their samples FAIR.
 
 ## Final step: Get a stipend for completing the workflow
 
-Participants who complete Steps 1-5 will receive a \$400 stipend. There is an extra \$100 stipend for step 5 and \$100 for step 6 at time of stipend request. To request a stipend, provide the following information in this online form \[TO DO ADD LINK\]:
+In the near future we will be setting up an online form for requesting stipends. We will pay stipends for completing the workflow until our funds run out.
 
-\$400 Stipend requires:
+**Stipend Option 1: Foundation data FAIR. \$400**
 
 -   [ ] DOI to reference genome publicly available on NCBI
+-   [ ] MacroMarID
+-   [ ] DOI to metadata uploaded to GEOME and linked to reads on the SRA, with access granted to MacroMar in GEOME
+-   [ ] DOI to short-read data archived on the SRA and linked to metadata in GEOME
 
-<!-- -->
+**Stipend Option 2: Foundation data FAIR + VCF. \$500**
+
+-   [ ] DOI to reference genome publicly available on NCBI
+-   [ ] MacroMarID
+-   [ ] DOI to metadata uploaded to GEOME and linked to reads on the SRA, with access granted to MacroMar in GEOME
+-   [ ] DOI to short-read data archived on the SRA and linked to metadata in GEOME
+-   [ ] VCF file shared repository at the University of Calgary
+
+**Stipend Option 3: Foundation data FAIR + VCF + FAIR samples. \$600**
+
+-   [ ] DOI to reference genome publicly available on NCBI
+-   [ ] MacroMarID
+-   [ ] DOI to metadata uploaded to GEOME and linked to reads on the SRA, with access granted to MacroMar in GEOME
+-   [ ] DOI to short-read data archived on the SRA and linked to metadata in GEOME
+-   [ ] VCF file shared repository at the University of Calgary
+-   [ ] FAIR samples deposited in a bio-repository (e.g. Ocean Genome Legacy)
+
+**Stipend Option 4: Metadata FAIR + VCF** **\$300**
 
 -   [ ] MacroMarID
 
--   [ ] DOI to metadata uploaded to GEOME and linked to reads on the SRA, with access granted to MacroMar
+-   [ ] DOI to metadata uploaded to GEOME
 
--   [ ] DOI to short-read data archived on the SRA and linked to metadata in GEOME
+-   [ ] VCF file on shared repository at the University of Calgary
 
-Extra stipend at time of submission of form:
-
--   [ ] \$100 for VCF file produced from the standard bioinformatics pipeline and uploaded to the project repository with Globus
-
--   [ ] \$100 for DOI to OGL
+-   [ ] The reference genome may or may not be public; if it is not public then investigators should be prepared to share the reference with MacroMar
