@@ -1,6 +1,6 @@
 ---
 title: "Quantifying repeated local adaptation to climate with RepAdapt"
-author: "Your Name Here"
+author: "Serena Caplins"
 date: "2026-10-19"
 bibliography: "POP_11_RepAdapt_tutorial/RepAdapt_refs.bib"
 ---
